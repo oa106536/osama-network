@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول |  شبكة المهندس أسامة للاتصالات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ffcc; 
+            --dark-bg: #000000;
+            --card-bg: #111111;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 20px var(--primary);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .info-box {
+            background: rgba(0, 255, 204, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px dashed var(--primary);
+        }
+
+        #datetime, #hijri-date {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin: 5px 0;
+        }
+
+        /* تنسيق جدول الباقات */
+        .packages-section {
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #222;
+        }
+
+        .packages-title {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .package-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .package-table th {
+            border-bottom: 1px solid #333;
+            padding: 5px;
+            color: #888;
+        }
+
+        .package-table td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #222;
+        }
+
+        .price-text { color: var(--primary); font-weight: bold; }
+
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #222;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            background: #2a2a2a;
+            box-shadow: 0 0 5px var(--primary);
+        }
+
+        .login-btn {
+            background-color: #00cc88;
+            color: #000;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .footer-text span {
+            color: var(--primary);
+        }
+
+        optgroup { background: #222; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>شبكة المهندس أسامة للاتصالات </h1>
+        
+        <div class="info-box">
+            <span id="datetime">جاري تحميل الوقت...</span>
+            <span id="hijri-date">جاري تحميل التاريخ الهجري...</span>
+        </div>
+
+        <div class="packages-section">
+            <div class="packages-title">💎 باقات الإنترنت الحصرية</div>
+            <table class="package-table">
+                <thead>
+                    <tr>
+                        <th>السعر</th>
+                        <th>الحجم</th>
+                        <th>الزمن</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="price-text">100 ريال</td><td>500 ميجا</td><td>5 ساعات</td></tr>
+                    <tr><td class="price-text">200 ريال</td><td>1250 ميجا</td><td>7 ساعات</td></tr>
+                    <tr><td class="price-text">300 ريال</td><td>2000 ميجا</td><td>10 ساعات</td></tr>
+                    <tr><td class="price-text">500 ريال</td><td>3000 ميجا</td><td>20 ساعة</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <form>
+            <input type="text" placeholder="اسم المستخدم" required>
+            <input type="password" placeholder="كلمة المرور" required>
+            
+            <select id="speed-select">
+                <option value="" disabled selected>اختر السرعة المطلوبة</option>
+                <optgroup label="السرعات العادية">
+                    <option value="512">512 كيلوبايت</option>
+                    <option value="1mb">1 ميجا</option>
+                    <option value="2mb">2 ميجا</option>
+                    <option value="4mb">4 ميجا</option>
+                    <option value="8mb">8 ميجا</option>
+                </optgroup>
+                <optgroup label="السرعات الفائقة">
+                    <option value="16mb">ألعاب أونلاين - 16 ميجا</option>
+                </optgroup>
+            </select>
+
+            <button type="button" class="login-btn" onclick="loginAction()">تسجيل الدخول</button>
+        </form>
+
+        <div class="footer-text">
+            تصميم وبرمجة المهندس <span>أسامة علي</span>
+        </div>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', month: 'long', day: 'numeric', 
+                weekday: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit' 
+            };
+            document.getElementById("datetime").innerText = now.toLocaleDateString('ar-YE', options);
+        }
+
+        function getHijriDate() {
+            try {
+                const date = new Date();
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', options).format(date);
+                document.getElementById("hijri-date").innerText = "التاريخ الهجري: " + hijri;
+            } catch (e) {
+                document.getElementById("hijri-date").innerText = "";
+            }
+        }
+
+        function loginAction() {
+            const speed = document.getElementById('speed-select').value;
+            if(!speed) {
+                alert("يرجى اختيار السرعة أولاً");
+            } else {
+                alert("تم تسجيل الدخول بنجاح! جاري الاتصال بسرعة " + speed);
+            }
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        getHijriDate();
+    </script>
+</body>
+</html>
